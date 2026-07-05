@@ -1,4 +1,10 @@
-const { body, validationResult, matchedData } = require("express-validator");
+const {
+  body,
+  validationResult,
+  matchedData,
+  oneOf,
+  query,
+} = require("express-validator");
 const usersStorage = require("../storages/usersStorage");
 
 const alphaErr = "must only contain letters.";
@@ -29,6 +35,19 @@ const validateUser = [
     .isLength({ max: 200 })
     .withMessage(`Bio can - at most - be 200 chars.`),
 ];
+
+const validateSearch = oneOf(
+  [
+    query("name")
+      .trim()
+      .isAlpha()
+      .withMessage(`Name ${alphaErr}`)
+      .isLength({ min: 1, max: 10 })
+      .withMessage(`Name ${nameLengthErr}`),
+    query("email").trim().isEmail().withMessage("Email must be valid."),
+  ],
+  { message: "Enter a valid name or email to search.", errorType: "flat" },
+);
 
 exports.usersListGet = (req, res) => {
   res.render("index", {
@@ -101,3 +120,21 @@ exports.usersDeletePost = (req, res) => {
   usersStorage.deleteUser(req.params.id);
   res.redirect("/");
 };
+
+exports.usersSearchGet = [
+  validateSearch,
+  (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("index", {
+        errors: errors.array(),
+      });
+    }
+
+    const { name, email } = matchedData(req);
+    const users = usersStorage.searchUsers({ name, email });
+    res.render("search", {
+      users,
+    });
+  },
+];

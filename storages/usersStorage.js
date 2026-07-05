@@ -18,6 +18,17 @@ class UsersStorage {
     return this.storage[id];
   }
 
+  searchUsers({ name, email }) {
+    return this.getUsers()
+      .filter(
+        (user) =>
+          !name ||
+          user.firstName.includes(name) ||
+          user.lastName.includes(name),
+      )
+      .filter((user) => !email || user.email === email);
+  }
+
   updateUser(id, { firstName, lastName, email, age, bio }) {
     this.storage[id] = { id, firstName, lastName, email, age, bio };
   }

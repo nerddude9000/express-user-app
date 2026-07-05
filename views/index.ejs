@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title><%= title %></title>
+  <title>User app</title>
 </head>
 <body>
-  <h1><%= title %></h1>
+  <h1>User app</h1>
 	<ul>
 	  <% if (locals.users) { %>
+			<%- include("partials/errors.ejs") %>
+			<form method="get" action="/search" style="display:inline;">
+				<input type="text" name="name" placeholder="name..." />
+				<input type="email" name="email" placeholder="email..."/>
+				<button type="submit">Search</button>
+			</form>
 	    <% users.forEach(function(user) { %>
 	      <li>
 					ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>, Email: <%= user.email %><%= user.age && `, Age: ${user.age}` %>

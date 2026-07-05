@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search results</title>
+</head>
+<body>
+  <h1>Search results</h1>
+	<ul>
+	  <% if (locals.users && users.length > 0) { %>
+	    <% users.forEach(function(user) { %>
+	      <li>
+					ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>, Email: <%= user.email %><%= user.age && `, Age: ${user.age}` %>
+					<br />
+
+					<%= user.bio && `Bio: ${user.bio}` %>
+	      </li>
+	    <% }); %>
+	  <% } else { %>
+			<p>No results found!</p>
+		<% } %>
+	</ul>
+  <a href="/">Go home.</a>
+</body>
+</html>

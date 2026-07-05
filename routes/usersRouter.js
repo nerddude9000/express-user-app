@@ -4,6 +4,9 @@ const usersController = require("../controllers/usersController");
 const userRouter = Router();
 
 userRouter.get("/", usersController.usersListGet);
+
+userRouter.get("/search", usersController.usersSearchGet);
+
 userRouter.get("/create", usersController.usersCreateGet);
 userRouter.post("/create", usersController.usersCreatePost);
 
