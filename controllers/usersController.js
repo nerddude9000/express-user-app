@@ -19,15 +19,13 @@ const validateUser = [
     .withMessage(`Last name ${nameLengthErr}`),
   body("email").trim().isEmail().withMessage("Email must be valid."),
   body("age")
-    .optional()
+    .optional({ checkFalsy: true })
     .trim()
     .isInt({ min: 18, max: 120 })
     .withMessage("Age must be a number between 18 and 120."),
   body("bio")
-    .optional()
+    .optional({ checkFalsy: true })
     .trim()
-    .isAlpha()
-    .withMessage(`Bio ${alphaErr}`)
     .isLength({ max: 200 })
     .withMessage(`Bio can - at most - be 200 chars.`),
 ];
@@ -64,7 +62,9 @@ exports.usersCreatePost = [
       });
     }
 
-    const { firstName, lastName, email, age, bio } = matchedData(req);
+    const { firstName, lastName, email, age, bio } = matchedData(req, {
+      includeOptionals: true,
+    });
     usersStorage.addUser({ firstName, lastName, email, age, bio });
     res.redirect("/");
   },
@@ -83,7 +83,9 @@ exports.usersUpdatePost = [
       });
     }
 
-    const { firstName, lastName, email, age, bio } = matchedData(req);
+    const { firstName, lastName, email, age, bio } = matchedData(req, {
+      includeOptionals: true,
+    });
     usersStorage.updateUser(req.params.id, {
       firstName,
       lastName,

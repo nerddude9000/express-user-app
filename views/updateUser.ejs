@@ -9,6 +9,16 @@
   <form action="/<%= user.id %>/update" method="POST">
     <input type="text" name="firstName" value="<%= user.firstName %>" required>
     <input type="text" name="lastName" value="<%= user.lastName %>" required>
+		<br />
+
+    <label for="email">Email: </label>
+		<input type="email" name="email" value="<%= user.email %>" required>
+    <label for="age">Age: </label>
+    <input type="number" name="age"  value="<%= user.age %>" min="18" max="120">
+    <label for="bio">Bio: </label>
+		<textarea name="bio" value="<%= user.bio %>" maxlength="200"></textarea>
+		<br />
+
     <button type="submit">Update User</button>
   </form>
   <a href="/">Back to home</a>

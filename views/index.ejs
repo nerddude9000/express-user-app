@@ -9,7 +9,12 @@
 	  <% if (locals.users) { %>
 	    <% users.forEach(function(user) { %>
 	      <li>
-	        ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
+					ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>, Email: <%= user.email %><%= user.age && `, Age: ${user.age}` %>
+					<br />
+
+					<%= user.bio && `Bio: ${user.bio}` %>
+
+					<br />
 	        <a href="/<%= user.id %>/update">Update</a>
 
 	        <form action="/<%= user.id %>/delete" method="POST" style="display:inline;">
