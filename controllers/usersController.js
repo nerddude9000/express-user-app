@@ -2,7 +2,7 @@ const { body, validationResult, matchedData } = require("express-validator");
 const usersStorage = require("../storages/usersStorage");
 
 const alphaErr = "must only contain letters.";
-const lengthErr = "must be between 1 and 10 chars.";
+const nameLengthErr = "must be between 1 and 10 chars.";
 
 const validateUser = [
   body("firstName")
@@ -10,13 +10,26 @@ const validateUser = [
     .isAlpha()
     .withMessage(`First name ${alphaErr}`)
     .isLength({ min: 1, max: 10 })
-    .withMessage(`First name ${lengthErr}`),
+    .withMessage(`First name ${nameLengthErr}`),
   body("lastName")
     .trim()
     .isAlpha()
-    .withMessage(`last name ${alphaErr}`)
+    .withMessage(`Last name ${alphaErr}`)
     .isLength({ min: 1, max: 10 })
-    .withMessage(`last name ${lengthErr}`),
+    .withMessage(`Last name ${nameLengthErr}`),
+  body("email").trim().isEmail().withMessage("Email must be valid."),
+  body("age")
+    .optional()
+    .trim()
+    .isInt({ min: 18, max: 120 })
+    .withMessage("Age must be a number between 18 and 120."),
+  body("bio")
+    .optional()
+    .trim()
+    .isAlpha()
+    .withMessage(`Bio ${alphaErr}`)
+    .isLength({ max: 200 })
+    .withMessage(`Bio can - at most - be 200 chars.`),
 ];
 
 exports.usersListGet = (req, res) => {
@@ -51,8 +64,8 @@ exports.usersCreatePost = [
       });
     }
 
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.addUser({ firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.addUser({ firstName, lastName, email, age, bio });
     res.redirect("/");
   },
 ];
@@ -70,8 +83,14 @@ exports.usersUpdatePost = [
       });
     }
 
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.updateUser(req.params.id, { firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.updateUser(req.params.id, {
+      firstName,
+      lastName,
+      email,
+      age,
+      bio,
+    });
     res.redirect("/");
   },
 ];
